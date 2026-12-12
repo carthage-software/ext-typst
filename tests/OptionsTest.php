@@ -117,14 +117,14 @@ final class OptionsTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         // @mago-expect analyzer:invalid-argument
-        (new ImageOptions())->withQuality(0);
+        new ImageOptions()->withQuality(0);
     }
 
     public function testImageOptionsWithQuality101Throws(): void
     {
         $this->expectException(InvalidArgumentException::class);
         // @mago-expect analyzer:invalid-argument
-        (new ImageOptions())->withQuality(101);
+        new ImageOptions()->withQuality(101);
     }
 
     public function testImageOptionsWithDpi(): void
@@ -138,18 +138,18 @@ final class OptionsTest extends TestCase
     public function testImageOptionsWithDpiZeroThrows(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        (new ImageOptions())->withDpi(0.0);
+        new ImageOptions()->withDpi(0.0);
     }
 
     public function testImageOptionsWithDpiNegativeThrows(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        (new ImageOptions())->withDpi(-1.0);
+        new ImageOptions()->withDpi(-1.0);
     }
 
     public function testImageOptionsChaining(): void
     {
-        $opts = (new ImageOptions())
+        $opts = new ImageOptions()
             ->withFormat(ImageFormat::Jpeg)
             ->withQuality(95)
             ->withDpi(200.0);
@@ -294,7 +294,7 @@ final class OptionsTest extends TestCase
 
     public function testPdfOptionsChaining(): void
     {
-        $opts = (new PdfOptions())
+        $opts = new PdfOptions()
             ->withIdentifier('my-doc')
             ->withTimestamp(1_700_000_000)
             ->withFirstPage(2)

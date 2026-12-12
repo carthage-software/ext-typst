@@ -996,7 +996,7 @@ World');
     public function testToPdfWithChainedOptions(): void
     {
         $doc = $this->compileFull("Page 1\n#pagebreak()\nPage 2\n#pagebreak()\nPage 3");
-        $opts = (new PdfOptions())
+        $opts = new PdfOptions()
             ->withFirstPage(0)
             ->withLastPage(1)
             ->withTagged(false)

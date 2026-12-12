@@ -410,7 +410,7 @@ final class ReflectionTest extends TestCase
     {
         $world = new World();
         $source = $world->loadString("#set page(height: auto)\nHello");
-        $doc = (new Compiler($world))->compile($source);
+        $doc = new Compiler($world)->compile($source);
         $this->expectException(Error::class);
         clone $doc;
     }
@@ -419,7 +419,7 @@ final class ReflectionTest extends TestCase
     {
         $world = new World();
         $source = $world->loadString("#set page(height: auto)\nHello");
-        $pdf = (new Compiler($world))
+        $pdf = new Compiler($world)
             ->compile($source)
             ->toPdf();
         $this->expectException(Error::class);
@@ -430,7 +430,7 @@ final class ReflectionTest extends TestCase
     {
         $world = new World();
         $source = $world->loadString("#set page(height: auto)\nHello");
-        $img = (new Compiler($world))
+        $img = new Compiler($world)
             ->compile($source)
             ->toImage();
         $this->expectException(Error::class);
@@ -441,7 +441,7 @@ final class ReflectionTest extends TestCase
     {
         $world = new World();
         $source = $world->loadString("#set page(height: auto)\nHello");
-        $svg = (new Compiler($world))
+        $svg = new Compiler($world)
             ->compile($source)
             ->toSvg();
         $this->expectException(Error::class);
@@ -452,7 +452,7 @@ final class ReflectionTest extends TestCase
     {
         $world = new World();
         $source = $world->loadString("#set page(height: auto)\nHello");
-        $result = (new Inspector($world))->inspect($source);
+        $result = new Inspector($world)->inspect($source);
         $this->expectException(Error::class);
         clone $result;
     }

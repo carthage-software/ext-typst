@@ -14,10 +14,10 @@ $source = $world->loadString(<<<'TYPST'
 
 $document = $compiler->compile($source);
 
-$png = (new Typst\ImageOptions())->withDpi(300.0);
+$png = new Typst\ImageOptions()->withDpi(300.0);
 $document->toImage(options: $png)->save(__DIR__ . '/output/high-dpi.png');
 
-$jpeg = (new Typst\ImageOptions())
+$jpeg = new Typst\ImageOptions()
     ->withFormat(Typst\ImageFormat::Jpeg)
     ->withQuality(90);
 
