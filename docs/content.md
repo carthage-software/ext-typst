@@ -24,7 +24,7 @@ php_typst-{version}_php{php version}-{architecture}-{platform}-{libc}[-zts].zip
 
 NTS (Non-Thread Safe) builds have no suffix. ZTS (Thread Safe) builds end with `-zts`.
 
-For example: `php_typst-0.1.0_php8.4-x86_64-linux-glibc.zip`, `php_typst-0.1.0_php8.3-arm64-darwin-bsdlibc-zts.zip`.
+For example: `php_typst-0.1.0_php8.4-x86_64-linux-glibc.zip`, `php_typst-0.1.0_php8.5-arm64-darwin-bsdlibc-zts.zip`.
 
 Each ZIP contains a `typst.so` file. After extracting, load it in your `php.ini`:
 
@@ -46,7 +46,7 @@ apk add --no-cache libgcc
 | Linux (musl/Alpine)  | x86_64, aarch64/arm64  | NTS (ZTS on 8.6) |
 | macOS                | arm64                 | NTS, ZTS      |
 
-PHP 8.3, 8.4, 8.5, and 8.6 are supported. Musl builds are NTS, except PHP 8.6, which is ZTS because the official PHP 8.6 Docker images are.
+PHP 8.4, 8.5, and 8.6 are supported. Musl builds are NTS, except PHP 8.6, which is ZTS because the official PHP 8.6 Docker images are.
 
 For Alpine on ARM64, use the `php_typst-{version}_php{php version}-aarch64-linux-musl.zip` archive. The `arm64-linux-musl` archive contains the same build.
 

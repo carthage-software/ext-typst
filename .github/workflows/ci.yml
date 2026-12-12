@@ -69,7 +69,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
-        php: ["8.3", "8.4", "8.5", "8.6"]
+        php: ["8.4", "8.5", "8.6"]
         ts: [nts, ts]
         include:
           - os: ubuntu-latest
@@ -145,7 +145,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm]
-        php: ["8.3", "8.4", "8.5", "8.6"]
+        php: ["8.4", "8.5", "8.6"]
         include:
           - os: ubuntu-latest
             arch: x86_64
