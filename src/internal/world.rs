@@ -10,11 +10,14 @@ use typst::Library;
 use typst::LibraryExt;
 use typst::World;
 use typst::diag::FileError;
+use typst::diag::SourceResult;
+use typst::diag::Warned;
 use typst::diag::FileResult;
 use typst::diag::PackageError;
 use typst::foundations::Bytes;
 use typst::foundations::Datetime;
 use typst::foundations::Dict;
+use typst::layout::PagedDocument;
 use typst::syntax::FileId;
 use typst::syntax::Source;
 use typst::text::Font;
@@ -113,9 +116,18 @@ impl TypstWorld {
         self.cache_size
     }
 
-    /// Clears all internal caches (file, source, path) and returns
-    /// the total number of entries that were cleared.
+    /// Compiles the main source, then evicts Typst's memoized results that
+    /// went unused for the last 10 compiles, as the Typst CLI does.
+    pub fn compile(&self) -> Warned<SourceResult<PagedDocument>> {
+        let result = typst::compile(self);
+        typst::comemo::evict(10);
+        result
+    }
+
+    /// Clears all internal caches (file, source, path) and Typst's memoized
+    /// results, and returns the number of file, source, and path entries cleared.
     pub fn clear_cache(&self) -> usize {
+        typst::comemo::evict(0);
         let files = {
             let mut cache = self.file_cache.lock();
             let n = cache.len();

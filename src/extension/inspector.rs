@@ -5,7 +5,6 @@ use ext_php_rs::prelude::*;
 use ext_php_rs::types::ZendHashTable;
 
 use typst::diag::Warned;
-use typst::layout::PagedDocument;
 
 use crate::internal::world::TypstWorld;
 
@@ -111,7 +110,7 @@ impl Inspector {
 }
 
 fn inspect_and_report(world: &TypstWorld) -> CompilationResult {
-    let Warned { output, warnings } = typst::compile::<PagedDocument>(world);
+    let Warned { output, warnings } = world.compile();
     let warning_diags: Vec<Diagnostic> = warnings
         .iter()
         .map(|w| Diagnostic::from_typst(w, world))

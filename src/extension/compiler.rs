@@ -6,7 +6,6 @@ use ext_php_rs::prelude::*;
 use ext_php_rs::types::ZendHashTable;
 
 use typst::diag::Warned;
-use typst::layout::PagedDocument;
 
 use crate::internal::world::TypstWorld;
 
@@ -159,7 +158,7 @@ impl Compiler {
 }
 
 fn compile_and_throw(world: &TypstWorld) -> PhpResult<Document> {
-    let Warned { output, .. } = typst::compile::<PagedDocument>(world);
+    let Warned { output, .. } = world.compile();
     output.map(Document::from_paged).map_err(|errors| {
         let messages: Vec<String> = errors.iter().map(|d| d.message.to_string()).collect();
         error::throw_runtime(

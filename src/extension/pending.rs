@@ -167,7 +167,7 @@ pub fn spawn(
     let result_bg = Arc::clone(&result);
 
     let handle = thread::spawn(move || {
-        let Warned { output, .. } = typst::compile::<PagedDocument>(&world);
+        let Warned { output, .. } = world.compile();
 
         let res = match output {
             Ok(doc) => Ok(Arc::new(doc)),
