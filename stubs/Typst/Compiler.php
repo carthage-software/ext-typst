@@ -144,13 +144,14 @@ final class Compiler
     }
 
     /**
-     * Clears all internal caches (file, source, path) and returns the number of cleared entries.
+     * Clears all internal caches (file, source, path) and Typst's memoized results,
+     * and returns the number of cleared file, source, and path entries.
      *
      * Useful in long-lived processes (e.g. RoadRunner, Swoole) to free memory
      * or force re-reading of files that may have changed on disk since they
      * were last cached.
      *
-     * @return int<0, max> The total number of cache entries that were cleared.
+     * @return int<0, max> The number of file, source, and path entries that were cleared.
      */
     public function clearCache(): int
     {

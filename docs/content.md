@@ -177,7 +177,7 @@ $compiler->compile($source); // works - same world lineage
 
 ### Clearing caches
 
-In long-lived processes (e.g. RoadRunner), you can clear internal file/source caches to free memory or force re-reading changed files:
+Each compile drops Typst's memoized results that went unused for the last 10 compiles, so memory stays bounded in long-lived processes (e.g. RoadRunner). To free all cached data, or force re-reading changed files, clear the caches:
 
 ```php
 $cleared = $compiler->clearCache(); // returns number of cleared entries
